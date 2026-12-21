@@ -118,13 +118,13 @@ body {
   z-index: 1;
 }
 
-/* Garland strip aligned over the tree on the left */
+/* Garland strip aligned over the pine tree */
 #custom-lights-img {
   position: absolute;
-  left: 31%;
-  top: 10%;
-  width: 44%;
-  height: 46%;
+  left: 26%;
+  top: 12%;
+  width: 40%;
+  height: 44%;
   transform: translateX(-50%);
   object-fit: contain;
   pointer-events: none;
@@ -224,13 +224,13 @@ body {
   object-fit: contain;
 }
 
-/* Secret trigger right on the brown tree trunk */
+/* Secret trigger right on the tree stump */
 #trunk-secret-btn {
   position: absolute;
-  left: 31%;
-  top: 66%;
-  width: 56px;
-  height: 36px;
+  left: 26%;
+  top: 68%;
+  width: 54px;
+  height: 34px;
   transform: translate(-50%, -50%);
   background: rgba(255, 230, 153, 0.14);
   border: 2px dashed rgba(255, 230, 153, 0.65);
@@ -247,8 +247,8 @@ body {
 
 #start-search-prompt {
   position: absolute;
-  left: 31%;
-  top: 73%;
+  left: 26%;
+  top: 75%;
   transform: translateX(-50%);
   background: #1d314d;
   border: 2px solid #ffb703;
@@ -261,8 +261,8 @@ body {
 /* Elf peeking near the top crown of the tree */
 .elf-peeker {
   position: absolute;
-  left: 31%;
-  top: 10%;
+  left: 26%;
+  top: 14%;
   width: 34px;
   height: 34px;
   transform: translate(-50%, -50%);
@@ -307,6 +307,12 @@ body {
   padding: 18px 20px;
   text-align: left;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.hearth-locked {
+  opacity: 0.48;
+  filter: grayscale(0.45);
 }
 
 .poem-card h2 {

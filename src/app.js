@@ -23,15 +23,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Blinking dots aligned along the tree garland (index 0 = near the top crown)
   const LIGHT_SPOTS = [
-    { x: 31, y: 14 },
-    { x: 25, y: 23 },
-    { x: 37, y: 31 },
-    { x: 21, y: 39 },
-    { x: 41, y: 46 },
-    { x: 27, y: 52 }
+    { x: 26, y: 17 },
+    { x: 20, y: 25 },
+    { x: 32, y: 33 },
+    { x: 17, y: 40 },
+    { x: 35, y: 47 },
+    { x: 23, y: 53 }
   ];
 
-  const ELF_SPOT = { x: 31, y: 10 };
+  const ELF_SPOT = { x: 26, y: 14 };
 
   const pickBtn = document.getElementById("pick-btn");
   const resetBtn = document.getElementById("reset-btn");
@@ -44,6 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const startSearchPrompt = document.getElementById("start-search-prompt");
   const startSearchBtn = document.getElementById("start-search-btn");
 
+  const huntStation = document.getElementById("hunt-station");
   const gleeBadge = document.getElementById("glee-badge");
   const sockCountTag = document.getElementById("sock-count-tag");
   const timmyLine = document.getElementById("timmy-line");
@@ -74,14 +75,24 @@ document.addEventListener("DOMContentLoaded", () => {
   let pickingSpot = false;
   let spot = null;
 
-  // Hunt state
-  let searchActive = true;
+  // Hunt state: locked until tree stump button -> Start the Search is clicked
+  let searchActive = false;
   let hasCoal = false;
   let coalInSockCount = 0;
   let trailStep = 0;
   let trailTimer = null;
   let presentsCount = 0;
   let elfSpooked = false;
+
+  function setHearthAccess(enabled) {
+    huntStation.classList.toggle("hearth-locked", !enabled);
+    coalBtn.disabled = !enabled;
+    sockBtn.disabled = !enabled;
+    present1Btn.disabled = !enabled || presentsCount >= 1;
+    present2Btn.disabled = !enabled || presentsCount >= 2;
+  }
+
+  setHearthAccess(false);
 
   pickBtn.addEventListener("click", () => {
     pickingSpot = true;
@@ -119,10 +130,9 @@ document.addEventListener("DOMContentLoaded", () => {
     elfSpooked = false;
 
     sockCountTag.textContent = "0";
-    present1Btn.disabled = false;
-    present2Btn.disabled = false;
     gleeBadge.textContent = "0 / 2";
     timmyLine.textContent = "Timmy";
+    setHearthAccess(true);
 
     startSearchPrompt.classList.add("hidden");
     startPlainBlinkLights();
