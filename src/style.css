@@ -50,11 +50,6 @@ body {
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28);
 }
 
-.mini-pill {
-  padding: 6px 12px;
-  font-size: 0.82rem;
-}
-
 .pill-btn:hover:not(:disabled) {
   transform: translateY(-2px) scale(1.02);
   filter: brightness(1.05);
@@ -66,7 +61,7 @@ body {
 }
 
 .pill-btn:disabled {
-  opacity: 0.55;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
@@ -83,21 +78,6 @@ body {
 .hunt-btn {
   background: #ffb703;
   color: #1b263b;
-}
-
-.coal-btn {
-  background: #495057;
-  color: #ffffff;
-}
-
-.sock-btn {
-  background: #4ea8de;
-  color: #091526;
-}
-
-.present-btn {
-  background: #ff8fab;
-  color: #230c14;
 }
 
 .main-layout {
@@ -128,7 +108,6 @@ body {
   width: 100%;
   margin: 0 auto;
   border-radius: 24px;
-  overflow: hidden;
 }
 
 #tree-img {
@@ -139,11 +118,13 @@ body {
   z-index: 1;
 }
 
+/* Aligned with the tree & strip overlay in the top-left tree area */
 #custom-lights-img {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  left: 6.5%;
+  top: 2%;
+  width: 32%;
+  height: 24%;
   object-fit: contain;
   pointer-events: none;
   z-index: 2;
@@ -152,19 +133,22 @@ body {
 #lights-layer,
 #gifts-layer {
   position: absolute;
-  inset: 0;
+  left: 6.5%;
+  top: 2%;
+  width: 32%;
+  height: 24%;
   pointer-events: none;
   z-index: 3;
 }
 
 .tree-light {
   position: absolute;
-  width: 14px;
-  height: 14px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   background: #ffd166;
-  box-shadow: 0 0 10px #ffd166;
+  box-shadow: 0 0 8px #ffd166;
   opacity: 0.2;
 }
 
@@ -177,20 +161,20 @@ body {
     opacity: 1;
   }
   50%, 100% {
-    opacity: 0.15;
+    opacity: 0.1;
   }
 }
 
 .tree-light.lit-steady {
   opacity: 1;
   background: #80ed99;
-  box-shadow: 0 0 12px #80ed99;
+  box-shadow: 0 0 10px #80ed99;
 }
 
 .tree-light.double-blink {
   opacity: 1;
   background: #ffbe0b;
-  box-shadow: 0 0 16px #ffbe0b;
+  box-shadow: 0 0 14px #ffbe0b;
   animation: doubleBlinkLoop 1.6s infinite;
 }
 
@@ -219,12 +203,13 @@ body {
 
 .gift-item {
   position: absolute;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   transform: translate(-50%, -50%);
   cursor: pointer;
   pointer-events: auto;
   transition: transform 0.14s ease;
+  z-index: 5;
 }
 
 .gift-item:hover {
@@ -237,51 +222,46 @@ body {
   object-fit: contain;
 }
 
+/* Secret trigger behind/at the tree trunk */
 #trunk-secret-btn {
   position: absolute;
-  left: 50%;
-  bottom: 4%;
-  width: 72px;
-  height: 40px;
-  transform: translateX(-50%);
+  left: 22.5%;
+  top: 23.5%;
+  width: 34px;
+  height: 24px;
+  transform: translate(-50%, -50%);
   background: transparent;
-  border: 2px dashed rgba(255, 230, 153, 0.3);
+  border: 2px dashed rgba(255, 230, 153, 0.35);
   border-radius: 999px;
   cursor: pointer;
   pointer-events: auto;
-  z-index: 6;
+  z-index: 4;
 }
 
 #trunk-secret-btn:hover {
-  border-color: rgba(255, 230, 153, 0.8);
+  border-color: rgba(255, 230, 153, 0.85);
   background: rgba(255, 230, 153, 0.15);
 }
 
 #start-search-prompt {
   position: absolute;
-  left: 50%;
-  bottom: 13%;
+  left: 22.5%;
+  top: 28%;
   transform: translateX(-50%);
   background: #1d314d;
   border: 2px solid #ffb703;
-  border-radius: 20px;
-  padding: 12px 16px;
+  border-radius: 18px;
+  padding: 10px 14px;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
   z-index: 12;
-  width: min(84%, 260px);
-}
-
-#start-search-prompt p {
-  margin: 0 0 10px;
-  font-size: 0.95rem;
 }
 
 .elf-peeker {
   position: absolute;
   left: 50%;
-  top: 13%;
-  width: 44px;
-  height: 44px;
+  top: 8%;
+  width: 28px;
+  height: 28px;
   transform: translate(-50%, -50%);
   cursor: pointer;
   pointer-events: auto;
@@ -304,8 +284,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.35rem;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  font-size: 0.95rem;
 }
 
 @keyframes elfPopHead {
@@ -318,8 +297,7 @@ body {
 }
 
 .poem-card,
-.lights-card,
-.hunt-card {
+.hearth-scene {
   background: #192c46;
   border: 2px solid rgba(255, 255, 255, 0.12);
   border-radius: 24px;
@@ -328,9 +306,7 @@ body {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
 }
 
-.poem-card h2,
-.lights-card h3,
-.hunt-card h3 {
+.poem-card h2 {
   margin: 0;
   color: #ffe699;
 }
@@ -342,132 +318,117 @@ body {
   color: #f1f5f9;
 }
 
-.lights-drop-zone {
-  margin-top: 10px;
-  border: 2px dashed #5c7ea8;
-  border-radius: 16px;
-  padding: 12px;
-  background: #122238;
-  text-align: center;
-  transition: border-color 0.15s ease, background 0.15s ease;
-}
-
-.lights-drop-zone.drag-over {
-  border-color: #ffd166;
-  background: #1c3352;
-}
-
-#lights-drop-label {
-  display: block;
-  font-size: 0.88rem;
-  color: #e2e8f0;
-  margin-bottom: 8px;
-}
-
-#lights-file-input {
-  margin-top: 0;
-  padding: 6px;
-  font-size: 0.84rem;
-}
-
-.hunt-top {
+.hearth-top-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 14px;
 }
 
-.hunt-title-wrap {
+.fireplace-with-sock {
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.hunt-art-inline {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-}
-
-.glee-pill {
-  background: #2b4568;
-  color: #ffd6e0;
-  padding: 4px 11px;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-
-.timmy-speech {
-  margin: 10px 0 12px;
-  padding: 10px 12px;
-  background: #101e33;
-  border-radius: 16px;
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
-
-.station-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.station-box {
+  align-items: flex-start;
+  gap: 6px;
   background: #122238;
-  border-radius: 18px;
   padding: 12px;
+  border-radius: 20px;
+}
+
+.scene-fireplace {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  display: block;
+}
+
+.art-click-btn {
+  position: relative;
+  background: #1a2f4d;
+  border: 2px solid rgba(255, 230, 153, 0.25);
+  border-radius: 16px;
+  padding: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.art-click-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.05);
+  border-color: #ffd166;
+}
+
+.art-click-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.scene-sock {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+}
+
+.mini-tag {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  background: #4ea8de;
+  color: #091526;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.side-presents {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
 }
 
-.station-label {
-  font-size: 0.85rem;
-  color: #94a3b8;
+.scene-present {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+}
+
+.glee-pill {
+  background: #2b4568;
+  color: #ffd6e0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
   font-weight: 600;
 }
 
-.prop-art {
-  width: 44px;
-  height: 44px;
-  object-fit: contain;
-}
-
-.btn-art {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-}
-
-.present-buttons {
+.below-fireplace {
+  margin-top: 12px;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-.placed-presents-row {
-  display: flex;
-  gap: 6px;
-  min-height: 24px;
   align-items: center;
+  gap: 12px;
+  background: #122238;
+  padding: 10px 14px;
+  border-radius: 18px;
 }
 
-.placed-present-thumb {
-  width: 24px;
-  height: 24px;
+.scene-coal {
+  width: 42px;
+  height: 42px;
   object-fit: contain;
+  display: block;
 }
 
-.mini-note {
-  margin: 6px 0 0;
-  font-size: 0.85rem;
-  color: #cbd5e1;
-  text-align: center;
+.timmy-speech {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffe699;
 }
 
 #form-box,

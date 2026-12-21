@@ -21,45 +21,36 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Guide lights on the tree (index 0 is near the top where it all starts)
+  // Light coordinates inside the tree garland strip box (0 is near top crown)
   const LIGHT_SPOTS = [
-    { x: 50, y: 15 },
-    { x: 38, y: 34 },
-    { x: 62, y: 36 },
-    { x: 30, y: 56 },
-    { x: 70, y: 58 },
-    { x: 24, y: 76 }
+    { x: 52, y: 14 },
+    { x: 43, y: 31 },
+    { x: 58, y: 46 },
+    { x: 37, y: 63 },
+    { x: 65, y: 76 },
+    { x: 45, y: 90 }
   ];
 
-  const ELF_SPOT = { x: 50, y: 13 };
+  const ELF_SPOT = { x: 52, y: 10 };
 
   const pickBtn = document.getElementById("pick-btn");
   const resetBtn = document.getElementById("reset-btn");
   const hint = document.getElementById("hint");
   const treeBox = document.getElementById("tree-box");
-  const customLightsImg = document.getElementById("custom-lights-img");
-  const lightsPropPreview = document.getElementById("lights-prop-preview");
-  const toggleLightsOverlayBtn = document.getElementById("toggle-lights-overlay-btn");
-  const lightsDropZone = document.getElementById("lights-drop-zone");
-  const lightsDropLabel = document.getElementById("lights-drop-label");
-  const lightsFileInput = document.getElementById("lights-file-input");
-
   const lightsLayer = document.getElementById("lights-layer");
   const giftsLayer = document.getElementById("gifts-layer");
 
   const trunkSecretBtn = document.getElementById("trunk-secret-btn");
   const startSearchPrompt = document.getElementById("start-search-prompt");
   const startSearchBtn = document.getElementById("start-search-btn");
-  const huntStation = document.getElementById("hunt-station");
 
   const gleeBadge = document.getElementById("glee-badge");
+  const sockCountTag = document.getElementById("sock-count-tag");
   const timmyLine = document.getElementById("timmy-line");
   const coalBtn = document.getElementById("coal-btn");
   const sockBtn = document.getElementById("sock-btn");
   const present1Btn = document.getElementById("present-1-btn");
   const present2Btn = document.getElementById("present-2-btn");
-  const placedPresentsRow = document.getElementById("placed-presents-row");
-  const presentStatus = document.getElementById("present-status");
 
   const formBox = document.getElementById("form-box");
   const giftForm = document.getElementById("gift-form");
@@ -82,65 +73,15 @@ document.addEventListener("DOMContentLoaded", () => {
   let latestGifts = [];
   let pickingSpot = false;
   let spot = null;
-  let lightsOverlayVisible = true;
 
   // Hunt state
-  let searchActive = false;
+  let searchActive = true;
   let hasCoal = false;
   let coalInSockCount = 0;
   let trailStep = 0;
   let trailTimer = null;
   let presentsCount = 0;
   let elfSpooked = false;
-
-  function applyLightsImageFile(file) {
-    if (!file || !file.type.startsWith("image/")) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const dataUrl = reader.result;
-      customLightsImg.src = dataUrl;
-      lightsPropPreview.src = dataUrl;
-      lightsPropPreview.style.display = "inline-block";
-      lightsOverlayVisible = true;
-      customLightsImg.classList.remove("hidden");
-      lightsDropLabel.textContent = `Loaded: ${file.name}`;
-    };
-    reader.readAsDataURL(file);
-  }
-
-  toggleLightsOverlayBtn.addEventListener("click", () => {
-    lightsOverlayVisible = !lightsOverlayVisible;
-    if (lightsOverlayVisible && customLightsImg.getAttribute("src")) {
-      customLightsImg.classList.remove("hidden");
-    } else {
-      customLightsImg.classList.add("hidden");
-    }
-  });
-
-  lightsFileInput.addEventListener("change", (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (file) applyLightsImageFile(file);
-  });
-
-  lightsDropZone.addEventListener("dragover", (e) => {
-    e.preventDefault();
-    lightsDropZone.classList.add("drag-over");
-  });
-
-  lightsDropZone.addEventListener("dragleave", () => {
-    lightsDropZone.classList.remove("drag-over");
-  });
-
-  lightsDropZone.addEventListener("drop", (e) => {
-    e.preventDefault();
-    lightsDropZone.classList.remove("drag-over");
-    const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-    if (file) applyLightsImageFile(file);
-  });
-
-  giftSelect.addEventListener("change", () => {
-    giftPreviewImg.src = giftSelect.value;
-  });
 
   pickBtn.addEventListener("click", () => {
     pickingSpot = true;
@@ -163,15 +104,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Tap hidden spot at the bottom of the trunk to reveal "Start the Search"
   trunkSecretBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    if (!searchActive) {
-      startSearchPrompt.classList.remove("hidden");
-    }
+    startSearchPrompt.classList.remove("hidden");
   });
 
-  // Start the hunt when "Start the Search" is clicked
   startSearchBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     searchActive = true;
@@ -181,17 +118,13 @@ document.addEventListener("DOMContentLoaded", () => {
     presentsCount = 0;
     elfSpooked = false;
 
+    sockCountTag.textContent = "0";
     present1Btn.disabled = false;
     present2Btn.disabled = false;
-    placedPresentsRow.innerHTML = "";
-    gleeBadge.textContent = "Glee Presents: 0 / 2";
-    presentStatus.textContent = "0 small presents placed (2 spooks the EotS!)";
-    timmyLine.textContent =
-      '"Search started! Lights are blinking plain on/off. Grab coal from the fire and put it in my sock!"';
+    gleeBadge.textContent = "0 / 2";
+    timmyLine.textContent = "Timmy";
 
     startSearchPrompt.classList.add("hidden");
-    huntStation.classList.remove("hidden");
-
     startPlainBlinkLights();
     drawGifts(latestGifts);
   });
@@ -199,20 +132,15 @@ document.addEventListener("DOMContentLoaded", () => {
   coalBtn.addEventListener("click", () => {
     if (!searchActive) return;
     hasCoal = true;
-    timmyLine.textContent = '"Got a hot chunk of coal! Drop it in my sock!"';
+    timmyLine.textContent = "Timmy — Coal";
   });
 
   sockBtn.addEventListener("click", () => {
-    if (!searchActive) return;
-    if (!hasCoal) {
-      timmyLine.textContent = '"Hey, grab coal from the fire first!"';
-      return;
-    }
-
+    if (!searchActive || !hasCoal) return;
     hasCoal = false;
     coalInSockCount += 1;
-    timmyLine.textContent =
-      '"Sock loaded with coal (#' + coalInSockCount + ')! Watch the lights light one by one—the double-blinker shows where he hides!"';
+    sockCountTag.textContent = String(coalInSockCount);
+    timmyLine.textContent = "Timmy — Sock";
 
     startOneByOneLights();
     if (!elfSpooked) {
@@ -220,33 +148,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  function placeSmallPresent(label) {
+  function placeSmallPresent(btnEl) {
     if (!searchActive) return;
     presentsCount += 1;
-    gleeBadge.textContent = `Glee Presents: ${Math.min(presentsCount, 2)} / 2`;
-    presentStatus.textContent = `${presentsCount} small present(s) placed (${label})`;
-
-    const thumb = document.createElement("img");
-    thumb.src = "small-present1.png";
-    thumb.alt = label;
-    thumb.className = "placed-present-thumb";
-    thumb.onerror = () => thumb.remove();
-    placedPresentsRow.appendChild(thumb);
+    btnEl.disabled = true;
+    gleeBadge.textContent = `${Math.min(presentsCount, 2)} / 2`;
 
     if (presentsCount >= 2) {
       elfSpooked = true;
-      present1Btn.disabled = true;
-      present2Btn.disabled = true;
-      timmyLine.textContent = '"Way too much glee with two presents! You scared the EotS!"';
+      timmyLine.textContent = "Timmy — Too Much Glee";
       drawGifts(latestGifts);
       spookBox.classList.remove("hidden");
     } else {
-      timmyLine.textContent = '"Ooh, one small present... careful, one more might be too much glee!"';
+      timmyLine.textContent = "Timmy — 1 Present";
     }
   }
 
-  present1Btn.addEventListener("click", () => placeSmallPresent("Present 1"));
-  present2Btn.addEventListener("click", () => placeSmallPresent("Present 2"));
+  present1Btn.addEventListener("click", () => placeSmallPresent(present1Btn));
+  present2Btn.addEventListener("click", () => placeSmallPresent(present2Btn));
 
   closeSpookBtn.addEventListener("click", () => {
     spookBox.classList.add("hidden");
@@ -316,6 +235,10 @@ document.addEventListener("DOMContentLoaded", () => {
     spotLabel.textContent = `Spot: ${spot.x}%, ${spot.y}%`;
     giftPreviewImg.src = giftSelect.value;
     formBox.classList.remove("hidden");
+  });
+
+  giftSelect.addEventListener("change", () => {
+    giftPreviewImg.src = giftSelect.value;
   });
 
   cancelBtn.addEventListener("click", () => {
@@ -415,6 +338,8 @@ document.addEventListener("DOMContentLoaded", () => {
   closeReadBtn.addEventListener("click", () => {
     readBox.classList.add("hidden");
   });
+
+  startPlainBlinkLights();
 
   if (giftsRef) {
     giftsRef.on("value", (snap) => {

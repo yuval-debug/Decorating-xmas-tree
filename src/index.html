@@ -23,38 +23,31 @@
     <section class="tree-column">
       <div id="tree-box">
         <img id="tree-img" src="tree.png" alt="My tree">
-
-        <!-- Drop-in custom Christmas lights overlay image (lights.png) -->
         <img
           id="custom-lights-img"
           src="lights.png"
           alt="Christmas tree lights"
-          class="hidden"
-          onload="this.classList.remove('hidden')"
           onerror="this.classList.add('hidden')"
         >
-
         <div id="lights-layer"></div>
         <div id="gifts-layer"></div>
 
-        <!-- Hidden trigger at the bottom of the tree trunk -->
+        <!-- Secret trigger right at the tree trunk -->
         <button
           id="trunk-secret-btn"
           type="button"
-          title="Secret spot at the base of the trunk"
-          aria-label="Secret spot at the base of the trunk"
+          aria-label="Tree trunk secret"
         ></button>
 
-        <!-- Pop-up button offering to start the search once trunk spot is tapped -->
+        <!-- Pop-up offering to start the search once trunk spot is tapped -->
         <div id="start-search-prompt" class="hidden">
-          <p>You found a secret spot by the trunk!</p>
           <button id="start-search-btn" type="button" class="pill-btn hunt-btn">Start the Search</button>
         </div>
       </div>
     </section>
 
     <aside class="side-column">
-      <!-- Poem always visible on the site -->
+      <!-- Poem -->
       <section class="poem-card">
         <h2>The Lost EotS Riddle</h2>
         <p class="poem-lines">
@@ -66,86 +59,39 @@
         </p>
       </section>
 
-      <!-- Christmas Lights Drop-In Card -->
-      <section class="lights-card">
-        <div class="hunt-top">
-          <div class="hunt-title-wrap">
-            <img
-              id="lights-prop-preview"
-              src="lights.png"
-              alt="Tree lights"
-              class="hunt-art-inline"
-              onerror="this.style.display='none'"
-            >
-            <h3>Christmas Tree Lights</h3>
+      <!-- Fireplace with sock to the side, coal below, and small presents -->
+      <section id="hunt-station" class="hearth-scene">
+        <div class="hearth-top-row">
+          <div class="fireplace-with-sock">
+            <img src="fireplace.png" alt="Fireplace" class="scene-fireplace" onerror="this.style.display='none'">
+            <button id="sock-btn" type="button" class="art-click-btn sock-on-hearth" title="Sock">
+              <img src="sock.png" alt="Sock" class="scene-sock" onerror="this.style.display='none'">
+              <span id="sock-count-tag" class="mini-tag">0</span>
+            </button>
           </div>
-          <button id="toggle-lights-overlay-btn" type="button" class="pill-btn soft-btn mini-pill">
-            Toggle Art
+
+          <div class="side-presents">
+            <button id="present-1-btn" type="button" class="art-click-btn present-slot" title="Small Present 1">
+              <img src="small-present1.png" alt="Small Present 1" class="scene-present" onerror="this.style.display='none'">
+            </button>
+            <button id="present-2-btn" type="button" class="art-click-btn present-slot" title="Small Present 2">
+              <img src="small-present1.png" alt="Small Present 2" class="scene-present" onerror="this.style.display='none'">
+            </button>
+            <span id="glee-badge" class="glee-pill">0 / 2</span>
+          </div>
+        </div>
+
+        <div class="below-fireplace">
+          <button id="coal-btn" type="button" class="art-click-btn coal-below" title="Coal">
+            <img src="coal.png" alt="Coal" class="scene-coal" onerror="this.style.display='none'">
           </button>
-        </div>
-        <p class="mini-note">
-          Drop your hand-drawn <strong>lights.png</strong> in the folder to layer it over the tree, or drag/drop a PNG right onto this box to preview!
-        </p>
-        <div id="lights-drop-zone" class="lights-drop-zone">
-          <span id="lights-drop-label">Drop lights PNG here or pick a file</span>
-          <input id="lights-file-input" type="file" accept="image/png,image/*">
-        </div>
-      </section>
-
-      <!-- Hunt station: activates after clicking "Start the Search" -->
-      <section id="hunt-station" class="hunt-card hidden">
-        <div class="hunt-top">
-          <div class="hunt-title-wrap">
-            <img src="fireplace.png" alt="Fireplace" class="hunt-art-inline" onerror="this.style.display='none'">
-            <h3>Fireside &amp; Timmy</h3>
-          </div>
-          <span id="glee-badge" class="glee-pill">Glee Presents: 0 / 2</span>
-        </div>
-
-        <p id="timmy-line" class="timmy-speech">
-          "I'm Timmy. Lights are just blinking plain on and off till coal hits my sock."
-        </p>
-
-        <div class="station-row">
-          <div class="station-box">
-            <span class="station-label">Fireplace &amp; Coal</span>
-            <img src="fireplace.png" alt="Fireplace" class="prop-art" onerror="this.style.display='none'">
-            <button id="coal-btn" type="button" class="pill-btn coal-btn">
-              <img src="coal.png" alt="" class="btn-art" onerror="this.style.display='none'">
-              <span>Grab Coal</span>
-            </button>
-          </div>
-
-          <div class="station-box">
-            <span class="station-label">Timmy's Sock</span>
-            <img src="sock.png" alt="Timmy's Sock" class="prop-art" onerror="this.style.display='none'">
-            <button id="sock-btn" type="button" class="pill-btn sock-btn">
-              <img src="coal.png" alt="" class="btn-art" onerror="this.style.display='none'">
-              <span>Put Coal in Sock</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="station-box presents-box">
-          <span class="station-label">Small Presents by the Socks</span>
-          <div class="present-buttons">
-            <button id="present-1-btn" type="button" class="pill-btn present-btn">
-              <img src="small-present1.png" alt="" class="btn-art" onerror="this.style.display='none'">
-              <span>Small Present 1</span>
-            </button>
-            <button id="present-2-btn" type="button" class="pill-btn present-btn">
-              <img src="small-present1.png" alt="" class="btn-art" onerror="this.style.display='none'">
-              <span>Small Present 2</span>
-            </button>
-          </div>
-          <div id="placed-presents-row" class="placed-presents-row"></div>
-          <p id="present-status" class="mini-note">0 small presents placed (2 spooks the EotS!)</p>
+          <p id="timmy-line" class="timmy-speech">Timmy</p>
         </div>
       </section>
     </aside>
   </main>
 
-  <!-- Cozier Gift Form Pop-up -->
+  <!-- Gift Form Pop-up -->
   <div id="form-box" class="hidden">
     <form id="gift-form" class="cozy-card">
       <div class="modal-head">
@@ -192,7 +138,7 @@
     </div>
   </div>
 
-  <!-- Spooked by Too Much Glee Animation Pop-up -->
+  <!-- Spooked by Too Much Glee Pop-up -->
   <div id="spook-box" class="hidden">
     <div id="spook-card" class="cozy-card centered-card spook-anim">
       <div class="spook-burst">
@@ -202,9 +148,9 @@
       </div>
       <h3>TOO MUCH GLEE!</h3>
       <p id="spook-text">
-        Two whole presents right next to the socks?! Way too festive! The Lost EotS got totally spooked and ducked out of sight!
+        Two whole presents right next to the socks! The Lost EotS got spooked and hid!
       </p>
-      <button type="button" id="close-spook-btn" class="pill-btn hunt-btn">Okay, Too Cheerful!</button>
+      <button type="button" id="close-spook-btn" class="pill-btn hunt-btn">Okay</button>
     </div>
   </div>
 
