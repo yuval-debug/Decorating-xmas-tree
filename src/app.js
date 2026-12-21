@@ -21,17 +21,17 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Blinking dots aligned along the tree garland strip (index 0 = top crown)
+  // Blinking dots aligned along the tree garland (index 0 = near the top crown)
   const LIGHT_SPOTS = [
-    { x: 22.5, y: 6.2 },
-    { x: 19.8, y: 10.2 },
-    { x: 25.4, y: 13.5 },
-    { x: 17.5, y: 16.8 },
-    { x: 27.2, y: 19.2 },
-    { x: 20.5, y: 21.0 }
+    { x: 50, y: 17 },
+    { x: 44, y: 26 },
+    { x: 56, y: 34 },
+    { x: 40, y: 42 },
+    { x: 60, y: 49 },
+    { x: 46, y: 55 }
   ];
 
-  const ELF_SPOT = { x: 22.5, y: 4.5 };
+  const ELF_SPOT = { x: 50, y: 13 };
 
   const pickBtn = document.getElementById("pick-btn");
   const resetBtn = document.getElementById("reset-btn");
