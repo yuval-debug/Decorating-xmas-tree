@@ -23,8 +23,8 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp -R folder/. _site/
-          cp tree.png gift*.png _site/
+          cp -R src/. _site/
+          cp *.png _site/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
