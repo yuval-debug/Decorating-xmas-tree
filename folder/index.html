@@ -4,54 +4,170 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Decorate My Tree</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Decorate My Tree</h1>
-  <button id="pick-btn" type="button">Hang a Gift</button>
-  <button id="reset-btn" type="button">Reset Tree</button>
-  <p id="hint">Click "Hang a Gift", then click a spot on the tree.</p>
+  <header class="site-header">
+    <h1>Decorate My Tree</h1>
+    <div class="action-bar">
+      <button id="pick-btn" type="button" class="pill-btn primary-btn">Hang a Gift</button>
+      <button id="reset-btn" type="button" class="pill-btn soft-btn">Reset Tree</button>
+    </div>
+    <p id="hint" class="hint-text">Click "Hang a Gift", then click a spot on the tree.</p>
+  </header>
 
-  <div id="tree-box">
-    <img id="tree-img" src="tree.png" alt="My tree">
-    <div id="gifts-layer"></div>
-  </div>
+  <main class="main-layout">
+    <section class="tree-column">
+      <div id="tree-box">
+        <img id="tree-img" src="tree.png" alt="My tree">
+        <div id="lights-layer"></div>
+        <div id="gifts-layer"></div>
 
+        <!-- Hidden trigger at the bottom of the tree trunk -->
+        <button
+          id="trunk-secret-btn"
+          type="button"
+          title="Secret spot at the base of the trunk"
+          aria-label="Secret spot at the base of the trunk"
+        ></button>
+
+        <!-- Pop-up button offering to start the search once trunk spot is tapped -->
+        <div id="start-search-prompt" class="hidden">
+          <p>You found a secret spot by the trunk!</p>
+          <button id="start-search-btn" type="button" class="pill-btn hunt-btn">Start the Search</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side-column">
+      <!-- Poem always visible on the site -->
+      <section class="poem-card">
+        <h2>The Lost EotS Riddle</h2>
+        <p class="poem-lines">
+          In this tree that is very special to me,<br>
+          you must find the hiding elf that fell off the shelf<br>
+          and jumped on the tree—<br>
+          he tucked to where the it all starts at the tree,<br>
+          and you will never find him if you have too much glee.
+        </p>
+      </section>
+
+      <!-- Hunt station: activates after clicking "Start the Search" -->
+      <section id="hunt-station" class="hunt-card hidden">
+        <div class="hunt-top">
+          <div class="hunt-title-wrap">
+            <img src="fireplace.png" alt="Fireplace" class="hunt-art-inline" onerror="this.style.display='none'">
+            <h3>Fireside &amp; Timmy</h3>
+          </div>
+          <span id="glee-badge" class="glee-pill">Glee Presents: 0 / 2</span>
+        </div>
+
+        <p id="timmy-line" class="timmy-speech">
+          "I'm Timmy. Lights are just blinking plain on and off till coal hits my sock."
+        </p>
+
+        <div class="station-row">
+          <div class="station-box">
+            <span class="station-label">Fireplace &amp; Coal</span>
+            <img src="fireplace.png" alt="Fireplace" class="prop-art" onerror="this.style.display='none'">
+            <button id="coal-btn" type="button" class="pill-btn coal-btn">
+              <img src="coal.png" alt="" class="btn-art" onerror="this.style.display='none'">
+              <span>Grab Coal</span>
+            </button>
+          </div>
+
+          <div class="station-box">
+            <span class="station-label">Timmy's Sock</span>
+            <img src="sock.png" alt="Timmy's Sock" class="prop-art" onerror="this.style.display='none'">
+            <button id="sock-btn" type="button" class="pill-btn sock-btn">
+              <img src="coal.png" alt="" class="btn-art" onerror="this.style.display='none'">
+              <span>Put Coal in Sock</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="station-box presents-box">
+          <span class="station-label">Small Presents by the Socks</span>
+          <div class="present-buttons">
+            <button id="present-1-btn" type="button" class="pill-btn present-btn">
+              <img src="small-present1.png" alt="" class="btn-art" onerror="this.style.display='none'">
+              <span>Small Present 1</span>
+            </button>
+            <button id="present-2-btn" type="button" class="pill-btn present-btn">
+              <img src="small-present1.png" alt="" class="btn-art" onerror="this.style.display='none'">
+              <span>Small Present 2</span>
+            </button>
+          </div>
+          <div id="placed-presents-row" class="placed-presents-row"></div>
+          <p id="present-status" class="mini-note">0 small presents placed (2 spooks the EotS!)</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Cozier Gift Form Pop-up -->
   <div id="form-box" class="hidden">
-    <form id="gift-form">
-      <h3>Leave a Gift</h3>
-      <p id="spot-label"></p>
+    <form id="gift-form" class="cozy-card">
+      <div class="modal-head">
+        <h3>✨ Leave a Gift</h3>
+        <span id="spot-label" class="spot-pill">Spot: 0%, 0%</span>
+      </div>
 
-      <label>
-        Gift:
-        <select id="gift-select">
-          <option value="gift1.png">Gift 1</option>
-          <option value="gift2.png">Gift 2</option>
-          <option value="gift3.png">Gift 3</option>
-        </select>
-      </label>
+      <div class="gift-preview-row">
+        <img id="gift-preview-img" src="gift1.png" alt="Selected gift preview">
+        <label class="grow">
+          Pick a gift:
+          <select id="gift-select">
+            <option value="gift1.png">Gift 1</option>
+            <option value="gift2.png">Gift 2</option>
+            <option value="gift3.png">Gift 3</option>
+          </select>
+        </label>
+      </div>
 
       <label>
         Your name:
-        <input id="name-input" type="text" required>
+        <input id="name-input" type="text" placeholder="Your name" required>
       </label>
 
       <label>
-        Message:
-        <textarea id="msg-input" rows="3" required></textarea>
+        Your message:
+        <textarea id="msg-input" rows="3" placeholder="Write a sweet note..." required></textarea>
       </label>
 
-      <button type="submit">Hang Gift</button>
-      <button type="button" id="cancel-btn">Cancel</button>
+      <div class="form-actions">
+        <button type="submit" class="pill-btn primary-btn">Hang Gift</button>
+        <button type="button" id="cancel-btn" class="pill-btn soft-btn">Cancel</button>
+      </div>
     </form>
   </div>
 
+  <!-- Message / Found Pop-up -->
   <div id="read-box" class="hidden">
-    <div id="read-card">
+    <div id="read-card" class="cozy-card centered-card">
       <img id="read-img" src="" alt="Gift">
       <h3 id="read-from"></h3>
       <p id="read-msg"></p>
-      <button type="button" id="close-read-btn">Close</button>
+      <button type="button" id="close-read-btn" class="pill-btn primary-btn">Close</button>
+    </div>
+  </div>
+
+  <!-- Spooked by Too Much Glee Animation Pop-up -->
+  <div id="spook-box" class="hidden">
+    <div id="spook-card" class="cozy-card centered-card spook-anim">
+      <div class="spook-burst">
+        <img src="small-present1.png" alt="" class="spook-art" onerror="this.style.display='none'">
+        <span>😱</span>
+        <img src="small-present1.png" alt="" class="spook-art" onerror="this.style.display='none'">
+      </div>
+      <h3>TOO MUCH GLEE!</h3>
+      <p id="spook-text">
+        Two whole presents right next to the socks?! Way too glee! The Lost EotS got totally spooked and ducked out of sight!
+      </p>
+      <button type="button" id="close-spook-btn" class="pill-btn hunt-btn">Okay, Too Cheerful!</button>
     </div>
   </div>
 
