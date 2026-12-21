@@ -23,15 +23,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Blinking dots aligned along the tree garland (index 0 = near the top crown)
   const LIGHT_SPOTS = [
-    { x: 50, y: 17 },
-    { x: 44, y: 26 },
-    { x: 56, y: 34 },
-    { x: 40, y: 42 },
-    { x: 60, y: 49 },
-    { x: 46, y: 55 }
+    { x: 31, y: 14 },
+    { x: 25, y: 23 },
+    { x: 37, y: 31 },
+    { x: 21, y: 39 },
+    { x: 41, y: 46 },
+    { x: 27, y: 52 }
   ];
 
-  const ELF_SPOT = { x: 50, y: 13 };
+  const ELF_SPOT = { x: 31, y: 10 };
 
   const pickBtn = document.getElementById("pick-btn");
   const resetBtn = document.getElementById("reset-btn");

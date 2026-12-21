@@ -118,11 +118,11 @@ body {
   z-index: 1;
 }
 
-/* Garland strip draped across the pine tree */
+/* Garland strip aligned over the tree on the left */
 #custom-lights-img {
   position: absolute;
-  left: 50%;
-  top: 12%;
+  left: 31%;
+  top: 10%;
   width: 44%;
   height: 46%;
   transform: translateX(-50%);
@@ -224,11 +224,11 @@ body {
   object-fit: contain;
 }
 
-/* Secret trigger on the brown tree trunk */
+/* Secret trigger right on the brown tree trunk */
 #trunk-secret-btn {
   position: absolute;
-  left: 50%;
-  top: 70%;
+  left: 31%;
+  top: 66%;
   width: 56px;
   height: 36px;
   transform: translate(-50%, -50%);
@@ -247,8 +247,8 @@ body {
 
 #start-search-prompt {
   position: absolute;
-  left: 50%;
-  top: 77%;
+  left: 31%;
+  top: 73%;
   transform: translateX(-50%);
   background: #1d314d;
   border: 2px solid #ffb703;
@@ -258,11 +258,11 @@ body {
   z-index: 12;
 }
 
-/* Elf peeking near the top of the tree */
+/* Elf peeking near the top crown of the tree */
 .elf-peeker {
   position: absolute;
-  left: 50%;
-  top: 13%;
+  left: 31%;
+  top: 10%;
   width: 34px;
   height: 34px;
   transform: translate(-50%, -50%);
