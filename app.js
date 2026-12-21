@@ -17,6 +17,7 @@ if (hasConfig && window.firebase) {
 }
 
 const pickBtn = document.getElementById("pick-btn");
+const resetBtn = document.getElementById("reset-btn");
 const hint = document.getElementById("hint");
 const treeBox = document.getElementById("tree-box");
 const giftsLayer = document.getElementById("gifts-layer");
@@ -41,6 +42,22 @@ let spot = null;
 pickBtn.addEventListener("click", () => {
   pickingSpot = true;
   hint.textContent = "Now tap a spot on the tree!";
+});
+
+resetBtn.addEventListener("click", () => {
+  const confirmed = confirm("Remove all ornaments from the tree?");
+  if (!confirmed) return;
+
+  pickingSpot = false;
+  spot = null;
+  hint.textContent = 'Click "Hang a Gift", then click a spot on the tree.';
+
+  if (giftsRef) {
+    giftsRef.remove();
+  } else {
+    localStorage.removeItem("myTreeGifts");
+    drawGifts([]);
+  }
 });
 
 treeBox.addEventListener("click", (e) => {
