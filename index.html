@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decorate My Tree</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Decorate My Tree</h1>
+  <button id="pick-btn" type="button">Hang a Gift</button>
+  <p id="hint">Click "Hang a Gift", then click a spot on the tree.</p>
+
+  <div id="tree-box">
+    <img id="tree-img" src="tree.png" alt="My tree">
+    <div id="gifts-layer"></div>
+  </div>
+
+  <div id="form-box" class="hidden">
+    <form id="gift-form">
+      <h3>Leave a Gift</h3>
+      <p id="spot-label"></p>
+
+      <label>
+        Gift:
+        <select id="gift-select">
+          <option value="gift1.png">Gift 1</option>
+          <option value="gift2.png">Gift 2</option>
+          <option value="gift3.png">Gift 3</option>
+        </select>
+      </label>
+
+      <label>
+        Your name:
+        <input id="name-input" type="text" required>
+      </label>
+
+      <label>
+        Message:
+        <textarea id="msg-input" rows="3" required></textarea>
+      </label>
+
+      <button type="submit">Hang Gift</button>
+      <button type="button" id="cancel-btn">Cancel</button>
+    </form>
+  </div>
+
+  <div id="read-box" class="hidden">
+    <div id="read-card">
+      <img id="read-img" src="" alt="Gift">
+      <h3 id="read-from"></h3>
+      <p id="read-msg"></p>
+      <button type="button" id="close-read-btn">Close</button>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

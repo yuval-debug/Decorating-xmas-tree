@@ -1,0 +1,89 @@
+body {
+  font-family: sans-serif;
+  text-align: center;
+  background: #132238;
+  color: #ffffff;
+  margin: 0;
+  padding: 20px;
+}
+
+#tree-box {
+  position: relative;
+  width: min(90vw, 520px);
+  margin: 18px auto 0;
+}
+
+#tree-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#gifts-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gift-item {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.gift-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#form-box,
+#read-box {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#gift-form,
+#read-card {
+  background: #1f334d;
+  padding: 20px;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px;
+  margin-top: 4px;
+}
+
+#read-card {
+  text-align: center;
+}
+
+#read-img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin: 0 auto;
+}
