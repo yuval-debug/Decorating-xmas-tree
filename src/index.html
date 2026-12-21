@@ -23,6 +23,17 @@
     <section class="tree-column">
       <div id="tree-box">
         <img id="tree-img" src="tree.png" alt="My tree">
+
+        <!-- Drop-in custom Christmas lights overlay image (lights.png) -->
+        <img
+          id="custom-lights-img"
+          src="lights.png"
+          alt="Christmas tree lights"
+          class="hidden"
+          onload="this.classList.remove('hidden')"
+          onerror="this.classList.add('hidden')"
+        >
+
         <div id="lights-layer"></div>
         <div id="gifts-layer"></div>
 
@@ -53,6 +64,32 @@
           he tucked to where the it all starts at the tree,<br>
           and you will never find him if you have too much glee.
         </p>
+      </section>
+
+      <!-- Christmas Lights Drop-In Card -->
+      <section class="lights-card">
+        <div class="hunt-top">
+          <div class="hunt-title-wrap">
+            <img
+              id="lights-prop-preview"
+              src="lights.png"
+              alt="Tree lights"
+              class="hunt-art-inline"
+              onerror="this.style.display='none'"
+            >
+            <h3>Christmas Tree Lights</h3>
+          </div>
+          <button id="toggle-lights-overlay-btn" type="button" class="pill-btn soft-btn mini-pill">
+            Toggle Art
+          </button>
+        </div>
+        <p class="mini-note">
+          Drop your hand-drawn <strong>lights.png</strong> in the folder to layer it over the tree, or drag/drop a PNG right onto this box to preview!
+        </p>
+        <div id="lights-drop-zone" class="lights-drop-zone">
+          <span id="lights-drop-label">Drop lights PNG here or pick a file</span>
+          <input id="lights-file-input" type="file" accept="image/png,image/*">
+        </div>
       </section>
 
       <!-- Hunt station: activates after clicking "Start the Search" -->
@@ -165,7 +202,7 @@
       </div>
       <h3>TOO MUCH GLEE!</h3>
       <p id="spook-text">
-        Two whole presents right next to the socks?! Way too glee! The Lost EotS got totally spooked and ducked out of sight!
+        Two whole presents right next to the socks?! Way too festive! The Lost EotS got totally spooked and ducked out of sight!
       </p>
       <button type="button" id="close-spook-btn" class="pill-btn hunt-btn">Okay, Too Cheerful!</button>
     </div>
