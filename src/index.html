@@ -23,23 +23,27 @@
     <section class="tree-column">
       <div id="tree-box">
         <img id="tree-img" src="tree.png" alt="My tree">
+
+        <!-- Garland strip overlay aligned over the tree -->
         <img
           id="custom-lights-img"
           src="lights.png"
           alt="Christmas tree lights"
           onerror="this.classList.add('hidden')"
         >
+
+        <!-- Full-box layers so x% / y% coordinates match treeBox clicks 1:1 -->
         <div id="lights-layer"></div>
         <div id="gifts-layer"></div>
 
-        <!-- Secret trigger right at the tree trunk -->
+        <!-- Trigger right on the tree stump -->
         <button
           id="trunk-secret-btn"
           type="button"
-          aria-label="Tree trunk secret"
+          aria-label="Tree stump secret"
         ></button>
 
-        <!-- Pop-up offering to start the search once trunk spot is tapped -->
+        <!-- Pop-up offering to start the search once stump is tapped -->
         <div id="start-search-prompt" class="hidden">
           <button id="start-search-btn" type="button" class="pill-btn hunt-btn">Start the Search</button>
         </div>
